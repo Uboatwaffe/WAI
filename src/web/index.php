@@ -1,3 +1,25 @@
+<?php
+
+session_start();
+
+require_once __DIR__ . '/../app/controller/UploadController.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controller = new UploadController();
+    $controller->index();
+
+    header('Location: index.php');
+    exit;
+}
+
+$message = $_SESSION['upload_message'] ?? '';
+$messageType = $_SESSION['upload_message_type'] ?? '';
+
+unset($_SESSION['upload_message']);
+unset($_SESSION['upload_message_type']);
+
+?>
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -37,29 +59,21 @@
                 Formularz
             </h3>
 
+            <?php if ($message !== ''): ?>
+                <p class="<?= htmlspecialchars($messageType) ?>">
+                    <?= htmlspecialchars($message) ?>
+                </p>
+            <?php endif; ?>
+
             <hr>
 
-            <form id="form" action="odbierz.php" method="POST" enctype="multipart/form-data">
-                <label for="username">Nazwa użytkownika:</label><br>
-                <input type="text" id="username" name="username" autocomplete="off">
-
+            <form id="form" method="POST" enctype="multipart/form-data">
                 <br>
                 <br>
 
-                <label for="pass">Hasło:</label><br>
-                <input type="password" id="pass" name="password">
-
-                <br>
-                <br>
-
-                <label for="pass2">Powtórz hasło:</label><br>
-                <input type="password" name="password2" id="pass2">
-
-                <br>
-                <br>
 
                 <label for="file">Plik:</label><br>
-                <input type="file" id="file" name="file" required>
+                <input type="file" id="file" name="photo" required>
 
                 <br>
                 <br>
