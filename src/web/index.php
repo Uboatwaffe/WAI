@@ -93,38 +93,7 @@ $totalPages = $galleryData['totalPages'];
 
             <hr>
 
-            <div class="pagination">
-
-                <?php if ($currentPage > 1): ?>
-                    <a class="pageChange" href="?page=<?= $currentPage - 1 ?>">
-                        Poprzednia
-                    </a>
-                <?php endif; ?>
-
-                <span>
-                    Strona <?= $currentPage ?> z <?= $totalPages ?>
-                </span>
-
-                <?php if ($currentPage < $totalPages): ?>
-                    <a class="pageChange" href="?page=<?= $currentPage + 1 ?>">
-                        Następna
-                    </a>
-                <?php endif; ?>
-
-            </div>
-
-            <section>
-                <h2>Galeria zdjęć</h2>
-
-                <div class="gallery">
-                    <?php foreach ($images as $image): ?>
-                        <img
-                                src="images_min/<?= htmlspecialchars($image) ?>"
-                                alt="Zdjęcie z galerii"
-                        >
-                    <?php endforeach; ?>
-                </div>
-            </section>
+            <?php require_once __DIR__ . '/../app/views/gallery.php'; ?>
 
 
         </main>
