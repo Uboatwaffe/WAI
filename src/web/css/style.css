@@ -77,6 +77,23 @@ label {
     width: 20vw;
 }
 
+.pageChange{
+    margin-left: 1vw;
+    margin-right: 1vw;
+    color: #2c3b78;
+    text-decoration: none;
+}
+
+.pageChange:hover {
+    color: #2c3b78;
+    text-decoration: none;
+}
+
+.pageChange:visited {
+    color: #2c3b78;
+    text-decoration: none;
+}
+
 @media screen and (max-width: 800px) {
     header {
         background-color: blueviolet;

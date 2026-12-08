@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . '/../app/controller/UploadController.php';
+require_once __DIR__ . '/../app/controller/GalleryController.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $controller = new UploadController();
@@ -17,6 +18,13 @@ $messageType = $_SESSION['upload_message_type'] ?? '';
 
 unset($_SESSION['upload_message']);
 unset($_SESSION['upload_message_type']);
+
+$galleryController = new GalleryController();
+$galleryData = $galleryController->index();
+
+$images = $galleryData['images'];
+$currentPage = $galleryData['currentPage'];
+$totalPages = $galleryData['totalPages'];
 
 ?>
 
@@ -82,6 +90,41 @@ unset($_SESSION['upload_message_type']);
                 <button type="submit">Wyślij</button>
 
             </form>
+
+            <hr>
+
+            <div class="pagination">
+
+                <?php if ($currentPage > 1): ?>
+                    <a class="pageChange" href="?page=<?= $currentPage - 1 ?>">
+                        Poprzednia
+                    </a>
+                <?php endif; ?>
+
+                <span>
+                    Strona <?= $currentPage ?> z <?= $totalPages ?>
+                </span>
+
+                <?php if ($currentPage < $totalPages): ?>
+                    <a class="pageChange" href="?page=<?= $currentPage + 1 ?>">
+                        Następna
+                    </a>
+                <?php endif; ?>
+
+            </div>
+
+            <section>
+                <h2>Galeria zdjęć</h2>
+
+                <div class="gallery">
+                    <?php foreach ($images as $image): ?>
+                        <img
+                                src="images_min/<?= htmlspecialchars($image) ?>"
+                                alt="Zdjęcie z galerii"
+                        >
+                    <?php endforeach; ?>
+                </div>
+            </section>
 
 
         </main>
