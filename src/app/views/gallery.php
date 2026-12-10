@@ -11,11 +11,18 @@
 
     <div class="gallery">
         <?php foreach ($images as $image): ?>
-            <img
-                src="images_min/<?= htmlspecialchars($image) ?>"
-                alt="Zdjęcie z galerii"
-            >
+            <div class="gallery-item">
+                <img
+                        src="images_min/<?= htmlspecialchars($image['thumbnailName']) ?>"
+                        alt="<?= htmlspecialchars($image['title']) ?>"
+                >
+
+                <h3><?= htmlspecialchars($image['title']) ?></h3>
+
+                <p>Autor: <?= htmlspecialchars($image['author']) ?></p>
+            </div>
         <?php endforeach; ?>
+
     </div>
 
     <div class="pagination">

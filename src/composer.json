@@ -1,0 +1,11 @@
+{
+    "name": "freitag/geleria",
+    "authors": [
+        {
+            "name": "freitag"
+        }
+    ],
+    "require": {
+        "mongodb/mongodb": "^2.0"
+    }
+}

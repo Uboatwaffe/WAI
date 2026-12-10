@@ -76,9 +76,17 @@ $totalPages = $galleryData['totalPages'];
             <hr>
 
             <form id="form" method="POST" enctype="multipart/form-data">
+                <label for="title">Tytuł zdjęcia:</label><br>
+                <input type="text" id="title" name="title" required>
+
                 <br>
                 <br>
 
+                <label for="author">Autor zdjęcia:</label><br>
+                <input type="text" id="author" name="author" required>
+
+                <br>
+                <br>
 
                 <label for="file">Plik:</label><br>
                 <input type="file" id="file" name="photo" required>

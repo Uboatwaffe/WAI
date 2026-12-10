@@ -1,7 +1,16 @@
 <?php
 
+require_once __DIR__ . '/../repo/PhotoRepository.php';
+
 class GalleryService
 {
+    private PhotoRepository $photoRepository;
+
+    public function __construct()
+    {
+        $this->photoRepository = new PhotoRepository();
+    }
+
     public function getImages(string $directory): array
     {
         if (!is_dir($directory)) {
@@ -29,6 +38,7 @@ class GalleryService
         return $images;
     }
 
+
     public function getImagesPage(
         string $directory,
         int $page,
@@ -36,12 +46,38 @@ class GalleryService
     ): array {
         $images = $this->getImages($directory);
 
-        // Obliczamy, od którego zdjęcia zacząć
+        // Pobieramy metadane zdjęć z MongoDB
+        $photos = $this->photoRepository->getAll();
+
+        // Tworzymy mapę metadanych według nazwy miniatury
+        $photoData = [];
+
+        foreach ($photos as $photo) {
+            $photoData[$photo['thumbnailName']] = [
+                'title' => $photo['title'] ?? 'Bez tytułu',
+                'author' => $photo['author'] ?? 'Nieznany autor'
+            ];
+        }
+
+        // Obliczamy początek strony
         $offset = ($page - 1) * $perPage;
 
-        // Pobieramy zdjęcia dla wybranej strony
-        return array_slice($images, $offset, $perPage);
+        // Pobieramy miniatury dla wybranej strony
+        $imagesOnPage = array_slice($images, $offset, $perPage);
+
+        $result = [];
+
+        foreach ($imagesOnPage as $image) {
+            $result[] = [
+                'thumbnailName' => $image,
+                'title' => $photoData[$image]['title'] ?? 'Bez tytułu',
+                'author' => $photoData[$image]['author'] ?? 'Nieznany autor'
+            ];
+        }
+
+        return $result;
     }
+
 
     public function getTotalPages(
         string $directory,

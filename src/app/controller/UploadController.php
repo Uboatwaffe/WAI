@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../services/UploadService.php';
 require_once __DIR__ . '/../services/ThumbnailService.php';
+require_once __DIR__ . '/../services/PhotoService.php';
 
 class UploadController
 {
@@ -43,11 +44,28 @@ class UploadController
                     . '/web/images_min';
 
                 // Wygenerowanie miniatury
-                $this->thumbnailService->createThumbnail(
+                $thumbnailName = $this->thumbnailService->createThumbnail(
                     $sourcePath,
                     $thumbnailDirectory,
                     200,
                     125
+                );
+
+                $fileInfo = new finfo(FILEINFO_MIME_TYPE);
+                $mimeType = $fileInfo->file($sourcePath);
+
+                if ($mimeType === false) {
+                    throw new RuntimeException('Nie udało się odczytać typu pliku.');
+                }
+
+                $photoService = new PhotoService();
+
+                $photoService->savePhoto(
+                    $fileName,
+                    $thumbnailName,
+                    $mimeType,
+                    trim($_POST['title'] ?? ''),
+                    trim($_POST['author'] ?? '')
                 );
 
                 $message = 'Zdjęcie i miniatura zostały zapisane pomyślnie.';
