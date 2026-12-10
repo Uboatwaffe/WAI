@@ -93,6 +93,47 @@ label {
     color: #2c3b78;
     text-decoration: none;
 }
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 200px);
+    justify-content: center;
+    gap: 25px;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.gallery img {
+    width: 200px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 3vh;
+}
+
+.pagination a {
+    text-decoration: none;
+    padding: 8px 18px;
+    background-color: #333;
+    color: beige;
+    border-radius: 5px;
+}
+
+.pagination a:hover {
+    color: beige;
+}
+
+.pagination a:visited {
+    color: beige;
+}
+
 
 @media screen and (max-width: 800px) {
     header {
