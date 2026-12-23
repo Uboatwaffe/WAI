@@ -7,11 +7,9 @@ class GalleryService
 {
     private PhotoRepository $photoRepository;
 
-    public function __construct()
+    public function __construct(PhotoRepository $photoRepository)
     {
-        $database = new Database();
-
-        $this->photoRepository = new PhotoRepository($database);
+        $this->photoRepository = $photoRepository;
     }
 
     public function getImages(string $directory): array
