@@ -17,7 +17,7 @@
 
     <br>
 
-    <form method="POST" action="index.php?page=register">
+    <form method="POST" action="index.php?page=register" enctype="multipart/form-data">
         <label for="username">Login:</label>
         <input
             type="text"
@@ -39,11 +39,21 @@
         <br>
 
         <label for="password">Hasło:</label>
+        <input type="password" id="password" name="password" minlength="8" required>
+<br>
+<br>
+        <label for="confirm_password">Powtórz hasło:</label>
+        <input type="password" id="confirm_password" name="confirm_password" minlength="8" required>
+
+        <br>
+        <br>
+
+        <label for="profile_photo">Zdjęcie profilowe:</label>
         <input
-            type="password"
-            id="password"
-            name="password"
-            minlength="8"
+            type="file"
+            id="profile_photo"
+            name="profile_photo"
+            accept="image/jpeg,image/png"
             required
         >
         <br>

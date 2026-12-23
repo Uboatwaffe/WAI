@@ -15,13 +15,20 @@ class UserService
     public function register(
         string $username,
         string $email,
-        string $password
-    ): void {
+        string $password,
+        string $confirmPassword,
+        string $profilePhoto,
+        string $profileThumbnail
+    ): void{
         $username = trim($username);
         $email = trim($email);
 
         if ($username === '' || $email === '' || $password === '') {
             throw new RuntimeException('Wszystkie pola są wymagane.');
+        }
+
+        if ($password !== $confirmPassword) {
+            throw new RuntimeException('Hasła nie są identyczne.');
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -44,9 +51,32 @@ class UserService
         $user = new User(
             $username,
             $email,
-            $passwordHash
+            $passwordHash,
+            $profilePhoto,
+            $profileThumbnail
         );
 
         $this->userRepository->save($user->toArray());
+    }
+
+    public function login(string $username, string $password): array
+    {
+        $username = trim($username);
+
+        if ($username === '' || $password === '') {
+            throw new RuntimeException('Wszystkie pola są wymagane.');
+        }
+
+        $userData = $this->userRepository->findByUsername($username);
+
+        if ($userData === null) {
+            throw new RuntimeException('Nieprawidłowy login lub hasło.');
+        }
+
+        if (!password_verify($password, $userData['passwordHash'])) {
+            throw new RuntimeException('Nieprawidłowy login lub hasło.');
+        }
+
+        return $userData;
     }
 }

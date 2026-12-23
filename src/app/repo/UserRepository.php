@@ -31,4 +31,13 @@ class UserRepository
 
         return $user !== null;
     }
+
+    public function findByUsername(string $username): ?array
+    {
+        $user = $this->collection->findOne([
+            'username' => $username
+        ]);
+
+        return $user ? (array) $user : null;
+    }
 }

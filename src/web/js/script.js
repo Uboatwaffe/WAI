@@ -1,9 +1,19 @@
-document.getElementById('form').addEventListener('submit', (e) => {
-    const pass1 = document.getElementById('pass').value;
-    const pass2 = document.getElementById('pass2').value;
+document.addEventListener('DOMContentLoaded', function () {
+    const registerForm = document.querySelector(
+        'form[action="index.php?page=register"]'
+    );
 
-    if (pass1 !== pass2) {
-        e.preventDefault();
-        alert('Hasła nie są takie same!');
+    if (!registerForm) {
+        return;
     }
-})
+
+    registerForm.addEventListener('submit', function (event) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            alert('Hasła nie są identyczne!');
+        }
+    });
+});

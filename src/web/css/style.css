@@ -64,7 +64,7 @@ nav a {
 
 .item {
     position: static;
-    width: 25vw;
+    width: 16vw;
     height: 100%;
     display: flex;
     justify-content: center;
@@ -141,6 +141,14 @@ label {
 
 .pagination a:visited {
     color: beige;
+}
+
+.profile-thumbnail {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 10px;
 }
 
 

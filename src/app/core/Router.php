@@ -1,9 +1,10 @@
-
 <?php
 
 require_once __DIR__ . '/../controller/UploadController.php';
 require_once __DIR__ . '/../controller/GalleryController.php';
 require_once __DIR__ . '/../controller/RegisterController.php';
+require_once __DIR__ . '/../controller/LoginController.php';
+require_once __DIR__ . '/../controller/LogoutController.php';
 
 class Router
 {
@@ -23,6 +24,25 @@ class Router
             return [
                 'page' => 'register'
             ];
+        }
+
+        // Logowanie użytkownika
+        if ($page === 'login') {
+            $controller = new LoginController();
+
+            if ($method === 'POST') {
+                $controller->login();
+            }
+
+            return [
+                'page' => 'login'
+            ];
+        }
+
+        // Wylogowanie użytkownika
+        if ($page === 'logout') {
+            $controller = new LogoutController();
+            $controller->logout();
         }
 
         // Upload zdjęcia

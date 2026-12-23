@@ -30,6 +30,15 @@ $registerMessageType = $_SESSION['register_message_type'] ?? '';
 
 unset($_SESSION['register_message']);
 unset($_SESSION['register_message_type']);
+
+// Komunikaty logowania
+$loginMessage = $_SESSION['login_message'] ?? '';
+$loginMessageType = $_SESSION['login_message_type'] ?? '';
+
+unset($_SESSION['login_message']);
+unset($_SESSION['login_message_type']);
+
+$loggedUser = $_SESSION['user'] ?? null;
 ?>
 
 
@@ -55,18 +64,45 @@ unset($_SESSION['register_message_type']);
         <nav>
             <a href="index.php">
                 <div class="item">
-                    <h2 class="centered2">
-                        Strona główna
-                    </h2>
+                    <h2 class="centered2">Strona główna</h2>
                 </div>
             </a>
-            <a href="index.php?page=register">
+
+            <?php if ($loggedUser === null): ?>
+
+                <a href="index.php?page=register">
+                    <div class="item">
+                        <h2 class="centered2">Rejestracja</h2>
+                    </div>
+                </a>
+
+                <a href="index.php?page=login">
+                    <div class="item">
+                        <h2 class="centered2">Logowanie</h2>
+                    </div>
+                </a>
+
+            <?php else: ?>
+
                 <div class="item">
+                    <img
+                            src="user_min/<?= htmlspecialchars($loggedUser['profileThumbnail']) ?>"
+                            alt="Zdjęcie profilowe"
+                            class="profile-thumbnail"
+                    >
+
                     <h2 class="centered2">
-                        Rejestracja
+                        Witaj, <?= htmlspecialchars($loggedUser['username']) ?>!
                     </h2>
                 </div>
-            </a>
+
+                <a href="index.php?page=logout">
+                    <div class="item">
+                        <h2 class="centered2">Wyloguj</h2>
+                    </div>
+                </a>
+
+            <?php endif; ?>
         </nav>
 
 
@@ -75,6 +111,10 @@ unset($_SESSION['register_message_type']);
             <?php if ($page === 'register'): ?>
 
                 <?php require_once __DIR__ . '/../app/views/register.php'; ?>
+
+            <?php elseif ($page === 'login'): ?>
+
+                <?php require_once __DIR__ . '/../app/views/login.php'; ?>
 
             <?php else: ?>
 
