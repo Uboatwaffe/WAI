@@ -8,19 +8,28 @@ require_once __DIR__ . '/../app/core/Router.php';
 $router = new Router();
 $galleryData = $router->route();
 
-// Pobieramy dane galerii
-$images = $galleryData['images'];
-$currentPage = $galleryData['currentPage'];
-$totalPages = $galleryData['totalPages'];
+$page = $galleryData['page'];
 
-// Pobieramy komunikaty z sesji
+// Dane galerii
+if ($page === 'home') {
+    $images = $galleryData['gallery']['images'];
+    $currentPage = $galleryData['gallery']['currentPage'];
+    $totalPages = $galleryData['gallery']['totalPages'];
+}
+
+// Komunikaty uploadu
 $message = $_SESSION['upload_message'] ?? '';
 $messageType = $_SESSION['upload_message_type'] ?? '';
 
-// Usuwamy komunikaty po ich odczytaniu
 unset($_SESSION['upload_message']);
 unset($_SESSION['upload_message_type']);
 
+// Komunikaty rejestracji
+$registerMessage = $_SESSION['register_message'] ?? '';
+$registerMessageType = $_SESSION['register_message_type'] ?? '';
+
+unset($_SESSION['register_message']);
+unset($_SESSION['register_message_type']);
 ?>
 
 
@@ -44,10 +53,17 @@ unset($_SESSION['upload_message_type']);
         </header>
 
         <nav>
-            <a href="#">
+            <a href="index.php">
                 <div class="item">
                     <h2 class="centered2">
                         Strona główna
+                    </h2>
+                </div>
+            </a>
+            <a href="index.php?page=register">
+                <div class="item">
+                    <h2 class="centered2">
+                        Rejestracja
                     </h2>
                 </div>
             </a>
@@ -56,49 +72,55 @@ unset($_SESSION['upload_message_type']);
 
         <main>
 
+            <?php if ($page === 'register'): ?>
 
-            <br>
+                <?php require_once __DIR__ . '/../app/views/register.php'; ?>
 
-            <h3>
-                Formularz
-            </h3>
+            <?php else: ?>
 
-            <?php if ($message !== ''): ?>
-                <p class="<?= htmlspecialchars($messageType) ?>">
-                    <?= htmlspecialchars($message) ?>
-                </p>
+                <br>
+
+                <h3>
+                    Formularz
+                </h3>
+
+                <?php if ($message !== ''): ?>
+                    <p class="<?= htmlspecialchars($messageType) ?>">
+                        <?= htmlspecialchars($message) ?>
+                    </p>
+                <?php endif; ?>
+
+                <hr>
+
+                <form id="form" method="POST" enctype="multipart/form-data">
+                    <label for="title">Tytuł zdjęcia:</label><br>
+                    <input type="text" id="title" name="title" required>
+
+                    <br>
+                    <br>
+
+                    <label for="author">Autor zdjęcia:</label><br>
+                    <input type="text" id="author" name="author" required>
+
+                    <br>
+                    <br>
+
+                    <label for="file">Plik:</label><br>
+                    <input type="file" id="file" name="photo" required>
+
+                    <br>
+                    <br>
+
+                    <button type="reset">Reset</button>
+                    <button type="submit">Wyślij</button>
+
+                </form>
+
+                <hr>
+
+                <?php require_once __DIR__ . '/../app/views/gallery.php'; ?>
+
             <?php endif; ?>
-
-            <hr>
-
-            <form id="form" method="POST" enctype="multipart/form-data">
-                <label for="title">Tytuł zdjęcia:</label><br>
-                <input type="text" id="title" name="title" required>
-
-                <br>
-                <br>
-
-                <label for="author">Autor zdjęcia:</label><br>
-                <input type="text" id="author" name="author" required>
-
-                <br>
-                <br>
-
-                <label for="file">Plik:</label><br>
-                <input type="file" id="file" name="photo" required>
-
-                <br>
-                <br>
-
-                <button type="reset">Reset</button>
-                <button type="submit">Wyślij</button>
-
-            </form>
-
-            <hr>
-
-            <?php require_once __DIR__ . '/../app/views/gallery.php'; ?>
-
 
         </main>
 

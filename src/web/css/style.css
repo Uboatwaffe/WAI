@@ -33,10 +33,6 @@ header {
     min-height: 13vh;
 }
 
-nav{
-    background-color: #782c3b;
-    min-height: 10vh;
-}
 
 main {
     background-color: beige;
@@ -50,17 +46,30 @@ footer {
     margin: 0;
 }
 
-.item {
-    left: 33vw;
-    position: relative;
-    width: 33vw;
-    height: 100%;
+nav {
+    background-color: #782c3b;
+    min-height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
 }
 
-.item:hover {
-    background-color: #6c2835;
-    color: grey;
-    transition: 1s;
+nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 10vh;
+}
+
+.item {
+    position: static;
+    width: 25vw;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5vh;
 }
 
 a {
@@ -144,6 +153,6 @@ label {
         position: relative;
         left: 0;
         text-align: center;
-        width: 100%;
+        width: 40vw;
     }
 }
