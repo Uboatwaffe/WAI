@@ -6,10 +6,8 @@ class PhotoRepository
 {
     private $collection;
 
-    public function __construct()
+    public function __construct(Database $database)
     {
-        $database = new Database();
-
         $this->collection = $database
             ->getDatabase()
             ->selectCollection('photos');

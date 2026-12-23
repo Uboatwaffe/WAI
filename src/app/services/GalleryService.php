@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../repo/PhotoRepository.php';
+require_once __DIR__ . '/../config/Database.php';
 
 class GalleryService
 {
@@ -8,7 +9,9 @@ class GalleryService
 
     public function __construct()
     {
-        $this->photoRepository = new PhotoRepository();
+        $database = new Database();
+
+        $this->photoRepository = new PhotoRepository($database);
     }
 
     public function getImages(string $directory): array

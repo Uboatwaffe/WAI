@@ -2,31 +2,27 @@
 
 session_start();
 
-require_once __DIR__ . '/../app/controller/UploadController.php';
-require_once __DIR__ . '/../app/controller/GalleryController.php';
+require_once __DIR__ . '/../app/core/Router.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $controller = new UploadController();
-    $controller->index();
+// Uruchamiamy routing
+$router = new Router();
+$galleryData = $router->route();
 
-    header('Location: index.php');
-    exit;
-}
-
-$message = $_SESSION['upload_message'] ?? '';
-$messageType = $_SESSION['upload_message_type'] ?? '';
-
-unset($_SESSION['upload_message']);
-unset($_SESSION['upload_message_type']);
-
-$galleryController = new GalleryController();
-$galleryData = $galleryController->index();
-
+// Pobieramy dane galerii
 $images = $galleryData['images'];
 $currentPage = $galleryData['currentPage'];
 $totalPages = $galleryData['totalPages'];
 
+// Pobieramy komunikaty z sesji
+$message = $_SESSION['upload_message'] ?? '';
+$messageType = $_SESSION['upload_message_type'] ?? '';
+
+// Usuwamy komunikaty po ich odczytaniu
+unset($_SESSION['upload_message']);
+unset($_SESSION['upload_message_type']);
+
 ?>
+
 
 <!DOCTYPE html>
 <html lang="pl">

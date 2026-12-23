@@ -3,16 +3,22 @@
 require_once __DIR__ . '/../services/UploadService.php';
 require_once __DIR__ . '/../services/ThumbnailService.php';
 require_once __DIR__ . '/../services/PhotoService.php';
+require_once __DIR__ . '/../config/Database.php';
+require_once __DIR__ . '/../repo/PhotoRepository.php';
 
 class UploadController
 {
     private UploadService $uploadService;
     private ThumbnailService $thumbnailService;
+    private PhotoService $photoService;
 
     public function __construct()
     {
         $this->uploadService = new UploadService();
         $this->thumbnailService = new ThumbnailService();
+        $database = new Database();
+        $photoRepository = new PhotoRepository($database);
+        $this->photoService = new PhotoService($photoRepository);
     }
 
     public function index(): void
@@ -60,7 +66,7 @@ class UploadController
 
                 $photoService = new PhotoService();
 
-                $photoService->savePhoto(
+                $this->photoService->savePhoto(
                     $fileName,
                     $thumbnailName,
                     $mimeType,
