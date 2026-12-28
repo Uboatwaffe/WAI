@@ -46,7 +46,14 @@ class Router
         }
 
         // Upload zdjęcia
+        // Upload zdjęcia
         if ($method === 'POST') {
+
+            if (!isset($_SESSION['user'])) {
+                header('Location: index.php?page=login');
+                exit;
+            }
+
             $controller = new UploadController();
             $controller->index();
 

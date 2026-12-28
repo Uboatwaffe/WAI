@@ -23,6 +23,8 @@ class LoginController
                 $_POST['password'] ?? ''
             );
 
+            session_regenerate_id(true);
+
             $_SESSION['user'] = [
                 'username' => $userData['username'],
                 'email' => $userData['email'],

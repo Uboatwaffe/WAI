@@ -1,5 +1,12 @@
 <?php
 
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
 session_start();
 
 require_once __DIR__ . '/../app/core/Router.php';
@@ -120,41 +127,46 @@ $loggedUser = $_SESSION['user'] ?? null;
 
                 <br>
 
-                <h3>
-                    Formularz
-                </h3>
+                <?php if ($loggedUser !== null): ?>
 
-                <?php if ($message !== ''): ?>
-                    <p class="<?= htmlspecialchars($messageType) ?>">
-                        <?= htmlspecialchars($message) ?>
-                    </p>
+                    <h3>
+                        Formularz
+                    </h3>
+
+                    <!-- tutaj pozostaje cały Twój formularz uploadu -->
+
+                    <?php if ($message !== ''): ?>
+                        <p class="<?= htmlspecialchars($messageType) ?>">
+                            <?= htmlspecialchars($message) ?>
+                        </p>
+                    <?php endif; ?>
+
+                    <hr>
+
+                    <form id="form" method="POST" enctype="multipart/form-data">
+                        <label for="title">Tytuł zdjęcia:</label><br>
+                        <input type="text" id="title" name="title" required>
+
+                        <br>
+                        <br>
+
+                        <label for="author">Autor zdjęcia:</label><br>
+                        <input type="text" id="author" name="author" required>
+
+                        <br>
+                        <br>
+
+                        <label for="file">Plik:</label><br>
+                        <input type="file" id="file" name="photo" required>
+
+                        <br>
+                        <br>
+
+                        <button type="reset">Reset</button>
+                        <button type="submit">Wyślij</button>
+
+                    </form>
                 <?php endif; ?>
-
-                <hr>
-
-                <form id="form" method="POST" enctype="multipart/form-data">
-                    <label for="title">Tytuł zdjęcia:</label><br>
-                    <input type="text" id="title" name="title" required>
-
-                    <br>
-                    <br>
-
-                    <label for="author">Autor zdjęcia:</label><br>
-                    <input type="text" id="author" name="author" required>
-
-                    <br>
-                    <br>
-
-                    <label for="file">Plik:</label><br>
-                    <input type="file" id="file" name="photo" required>
-
-                    <br>
-                    <br>
-
-                    <button type="reset">Reset</button>
-                    <button type="submit">Wyślij</button>
-
-                </form>
 
                 <hr>
 

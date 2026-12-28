@@ -4,10 +4,9 @@ class LogoutController
 {
     public function logout(): void
     {
-        unset($_SESSION['user']);
+        $_SESSION = [];
 
-        $_SESSION['login_message'] = 'Wylogowano pomyślnie.';
-        $_SESSION['login_message_type'] = 'success';
+        session_destroy();
 
         header('Location: index.php?page=login');
         exit;
